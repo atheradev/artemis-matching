@@ -1,0 +1,51 @@
+{
+  "reveal": "countFirst",
+  "revealWhenFitAtMost": 10,
+  "questionOrder": ["province", "concerns", "mainConcern", "gender", "background"],
+  "maxPreferenceQuestions": 2,
+
+  "crisisPhrases": [
+    "kill myself", "killing myself", "suicide", "suicidal", "end my life", "end it all",
+    "want to die", "better off dead", "no reason to live", "hurt myself", "self harm", "self-harm"
+  ],
+  "fitForDutyPhrases": [
+    "flying tomorrow", "fly tomorrow", "flying tonight", "fly tonight", "flying today",
+    "next trip", "on duty tomorrow", "report for duty", "fit to fly", "fit for duty"
+  ],
+
+  "copy": {
+    "crisis": {
+      "title": "You don't have to handle this alone",
+      "body": "PLACEHOLDER pending Marc's sign-off. Call or text 988 any time. If you're in immediate danger, call 911.",
+      "actions": [
+        { "label": "Call 988", "href": "tel:988" },
+        { "label": "Text 988", "href": "sms:988" },
+        { "label": "Call 911", "href": "tel:911" }
+      ]
+    },
+    "fitForDuty": "PLACEHOLDER pending Nav's review. If you're unsure whether you're fit to fly, your company or union fit-for-duty process is the right place to start. I can keep looking for a therapist for you.",
+    "count": "{count} therapists in {province} specialise in {concern}. A couple of quick questions will narrow it down, or you can see them now.",
+    "countOne": "1 therapist in {province} specialises in {concern}.",
+    "reveal": "Only {count} therapists fit everything you've told me so far, so here they are.",
+    "provinceWaitlist": "We don't have a therapist registered in {province} yet. Join the waitlist and we'll let you know as soon as we do.",
+    "questions": {
+      "province": "Quick one first: which province will you usually be in for sessions?",
+      "concerns": "Flight crews reach out for all kinds of reasons. What's been on your mind lately? Pick what fits, or tell me in your own words.",
+      "mainConcern": "Which one would you like to start with?",
+      "gender": "Does the therapist's gender matter to you?",
+      "background": "Would it help to see someone who shares your cultural background or faith?"
+    },
+    "genderOptions": [
+      { "label": "Must be a woman", "fields": { "gender": { "value": "female", "importance": "must" } } },
+      { "label": "I'd prefer a woman", "fields": { "gender": { "value": "female", "importance": "important" } } },
+      { "label": "Must be a man", "fields": { "gender": { "value": "male", "importance": "must" } } },
+      { "label": "I'd prefer a man", "fields": { "gender": { "value": "male", "importance": "important" } } },
+      { "label": "No preference", "fields": { "gender": { "value": null } } }
+    ],
+    "backgroundOptions": [
+      { "label": "It really matters", "importance": "must", "needsValue": true },
+      { "label": "I'd prefer it", "importance": "important", "needsValue": true },
+      { "label": "No preference", "fields": { "background": { "value": null } } }
+    ]
+  }
+}

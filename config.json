@@ -1,0 +1,52 @@
+{
+  "weights": {
+    "mainConcern": 45,
+    "otherConcerns": 15,
+    "gender": 12,
+    "background": 12,
+    "inPerson": 8,
+    "language": 6,
+    "years": 5
+  },
+  "importance": { "nice": 1, "important": 3, "must": 3 },
+  "defaultImportance": "important",
+  "yearsCap": 20,
+  "rotationMax": 3,
+  "firstPilotLift": 4,
+  "openingWithinDays": 42,
+  "cardsShown": 3,
+  "cardsMax": 10,
+  "concerns": {
+    "anxiety": "anxiety",
+    "depression": "depression or low mood",
+    "stress": "stress and burnout",
+    "sleep": "sleep and fatigue",
+    "relationships": "relationships and family",
+    "grief": "grief and loss",
+    "trauma": "trauma and critical incidents",
+    "substance": "alcohol and substance use",
+    "anger": "anger",
+    "career": "career, licensing and medical worries"
+  },
+  "relatedBackgrounds": [
+    ["punjabi", "sikh", "gujarati", "tamil", "hindu", "south-asian"],
+    ["chinese", "korean", "japanese", "vietnamese", "filipino", "east-asian"],
+    ["black", "caribbean", "african"],
+    ["arab", "muslim", "persian"]
+  ],
+  "provinces": {
+    "AB": "Alberta",
+    "BC": "British Columbia",
+    "MB": "Manitoba",
+    "NB": "New Brunswick",
+    "NL": "Newfoundland and Labrador",
+    "NS": "Nova Scotia",
+    "NT": "the Northwest Territories",
+    "NU": "Nunavut",
+    "ON": "Ontario",
+    "PE": "Prince Edward Island",
+    "QC": "Quebec",
+    "SK": "Saskatchewan",
+    "YT": "Yukon"
+  }
+}

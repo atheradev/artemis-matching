@@ -1,0 +1,12 @@
+{
+  "name": "artemis-matching",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./artemisChat.js" },
+    "./match": { "types": "./index.d.ts", "default": "./artemisMatch.js" },
+    "./config.json": "./config.json",
+    "./chat.json": "./chat.json"
+  },
+  "scripts": { "test": "node test.mjs && node chatTest.mjs" }
+}
