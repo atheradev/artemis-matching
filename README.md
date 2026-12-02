@@ -61,11 +61,13 @@ type Fields = {
   heritage?: string[], faith?: string[],  // optional; never a filter
   formats: ('video'|'phone'|'inPerson')[], inPersonRegion?: string, fee: number,
   nextConsult: string | null, nextOpening: string | null,   // ISO dates from the calendar feed
-  atheraPilotsEver: number }
+  atheraPilotsEver: number,
+  freeConsult?: boolean }                 // absent = offers a free consult; false = paid sessions only
 ```
 
 ## Decisions made in the rebuild (check with Nav)
 
+- **Opening without a free consult** (added 2026-12-01). Some therapists don't offer a free consult. For `freeConsult: false`, an opening is a first paid-session slot within 42 days; the consult slot no longer counts against them. Needs Nav's sign-off like the rest.
 - **Years practising** is a fixed score term (5 × years/20), not importance-weighted. This follows the briefer; the spec conflicts with it.
 - **Focus** for Other Areas is `1 − n / (concerns − 3)`, where `n` is the number of Other Areas ticked. One area gives about 0.93 credit; the maximum of seven gives 0.5. The spec only says "half to nearly full".
 - **Tiers:** Strong follows the spec. *Partial* means a Top 3 specialist or no must-have missed. *Possible* is everything else. The spec doesn't define these two.

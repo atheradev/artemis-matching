@@ -21,6 +21,8 @@ export type Therapist = {
   top3: string[]; otherAreas: string[]; yearsPractising: number; gender: string; languages: string[];
   heritage?: string[]; faith?: string[]; formats: Format[]; inPersonRegion?: string | null; fee: number; image?: string | null;
   nextConsult: string | null; nextOpening: string | null; atheraPilotsEver: number;
+  /** Offers a free 15-minute consult. Absent means yes; `false` means an opening needs only a paid slot. */
+  freeConsult?: boolean;
 };
 
 export type State = {

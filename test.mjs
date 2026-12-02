@@ -70,6 +70,19 @@ test('opening = consult AND first session both within 42 days', () => {
   assert.equal(byId(r, 'noConsult').hasOpening, false);
 });
 
+test('a therapist without a free consult has an opening from the paid slot alone', () => {
+  const r = run(pilot(), [
+    t('paidOnly', { freeConsult: false, nextConsult: null }),
+    t('paidLate', { freeConsult: false, nextConsult: null, nextOpening: '2027-03-01' }),
+    t('stillShows', { freeConsult: false, nextConsult: null, yearsPractising: 0 }),
+  ]);
+  assert.equal(byId(r, 'paidOnly').hasOpening, true);
+  assert.equal(byId(r, 'paidLate').hasOpening, false, 'the paid slot must still be within 42 days');
+  assert.equal(r.notices.length, 0, 'not "booked up": the best match has an opening');
+  // Offering a consult is still the default when the field is absent.
+  assert.equal(byId(run(pilot(), [t('x', { nextConsult: null })]), 'x').hasOpening, false);
+});
+
 test('expertise credit: Top 3 = 1, Other Areas = 0.5 + 0.5 × focus', () => {
   assert.equal(credit(t('x'), 'anxiety'), 1);
   assert.equal(credit(t('x', { top3: [], otherAreas: ['anxiety'] }), 'anxiety'), 0.5 + 0.5 * (1 - 1 / 7));

@@ -90,12 +90,15 @@ function evaluate(t, pilot, main, others, cfg, now) {
   const tier = specialist && !mustMissed.length && met * 3 >= stated * 2 ? 'strong'
     : specialist || !mustMissed.length ? 'partial' : 'possible';
 
+  // Rule 11: a free consult slot AND a first paid slot. A therapist who doesn't offer a free consult
+  // (`freeConsult: false`; the default is to offer one) only needs the paid slot.
   const within = d => d != null && (Date.parse(d) - now) / DAY_MS <= cfg.openingWithinDays;
+  const hasOpening = within(t.nextOpening) && (t.freeConsult === false || within(t.nextConsult));
   return {
     id: t.id, name: t.name, tier, specialist, matched, missing, mustMissed, image: t.image ?? null,
     formats: t.formats, fee: t.fee,
     nextConsult: t.nextConsult ?? null, nextOpening: t.nextOpening ?? null,
-    hasOpening: within(t.nextConsult) && within(t.nextOpening),
+    hasOpening,
     score, rank,
   };
 }
